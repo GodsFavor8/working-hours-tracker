@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inclusifund Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Animation Canvas -->
+    <canvas id="bubbleCanvas" class="background-canvas"></canvas>
+
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar blur-effect">
+            <div class="logo">
+                <h1>INCLUSIFUND</h1>
+            </div>
+
+            <div class="settings-group">
+                <h3>Rate Settings</h3>
+                <div class="input-group">
+                    <label for="currencyInput">Currency</label>
+                    <input type="text" id="currencyInput" value="USD" placeholder="Symbol">
+                </div>
+                <div class="input-group">
+                    <label for="rateInput">Hourly Rate</label>
+                    <input type="number" id="rateInput" value="3" step="0.5">
+                </div>
+            </div>
+
+            <div class="earnings-summary">
+                <h3>Today's Earned</h3>
+                <div id="sidebarEarningsDisplay" class="sidebar-value">--</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <section class="timer-card blur-effect">
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="dot"></span>
+                    <span id="statusText">Ready to start</span>
+                </div>
+
+                <div class="time-display" id="timeDisplay">00:00:00</div>
+                <div class="earnings-display" id="liveEarningsDisplay">Earned: --</div>
+                <div class="date-display" id="dateDisplay">--</div>
+
+                <div class="controls">
+                    <button id="mainBtn" class="btn btn-primary">Clock In</button>
+                </div>
+            </section>
+
+            <section class="history-section blur-effect">
+                <div class="history-header">
+                    <h2>Recent Shifts</h2>
+                    <button id="clearHistoryBtn" class="btn-text">Clear All</button>
+                </div>
+                <ul id="historyList" class="history-list">
+                    <!-- History items will be injected here -->
+                    <li class="empty-state">No shifts recorded yet.</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
